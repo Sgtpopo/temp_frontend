@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
+  <title>PUP-SPOT · Campus Lost &amp; Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/temp-portal.css">
+  <script defer src="js/temp-student.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div class="brand-text">
+          <div class="brand-title">PUP-SPOT</div>
+          <div class="brand-sub">Campus Lost &amp; Found · PUP Sta. Mesa</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="open-help-btn" class="icon-btn" type="button" aria-label="How PUP-SPOT works">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </button>
+        <div id="student-user-bar" class="topbar-right hidden">
+          <button id="open-notifications-btn" class="icon-btn" type="button" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notif-badge" class="badge-count hidden">0</span>
+            <span id="notif-sr-label" class="sr-only">0 unread notifications</span>
+          </button>
+          <button id="open-profile-btn" class="account-btn" type="button" aria-label="Open profile and alert settings">
+            <span id="header-student-name" class="account-name-text">Student</span>
+            <span id="header-student-number" class="user-role tabular"></span>
+          </button>
+          <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav id="student-nav" class="nav-bar hidden" aria-label="Student workspace">
+    <div class="nav-inner">
+      <div class="nav-tabs" role="tablist" aria-label="Student views">
+        <button id="nav-tab-catalog" class="nav-tab active" role="tab" aria-selected="true" aria-controls="tab-catalog" data-tab="catalog" type="button">Found Items</button>
+        <button id="nav-tab-reports" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-reports" data-tab="reports" type="button">
+          My Reports <span id="matches-nav-badge" class="badge-count gold hidden">0</span>
+        </button>
+        <button id="nav-tab-claims" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-claims" data-tab="claims" type="button">My Claims</button>
+      </div>
+      <button id="open-report-tab-btn" class="btn btn-primary btn-sm" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Report <span class="nav-cta-text-full">Lost Item</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content" tabindex="-1" style="flex:1;display:flex;flex-direction:column">
+    <!-- Unauthenticated Auth Gate -->
+    <section id="auth-view" class="auth-shell">
+      <div class="auth-intro">
+        <h1>Lost something on campus? Let's bring it home.</h1>
+        <p>Sign in with your verified PUP student account to search items turned in around Sta. Mesa, receive automatic match alerts, and file ownership claims securely.</p>
+        <ol class="auth-steps">
+          <li>
+            <span class="auth-step-dot" aria-hidden="true">1</span>
+            <span><strong>Search or file a report</strong> — check recently turned-in campus items or describe what went missing.</span>
+          </li>
+          <li>
+            <span class="auth-step-dot" aria-hidden="true">2</span>
+            <span><strong>Automatic match alerts</strong> — we compare your report against new turn-ins and notify you by Email or SMS.</span>
+          </li>
+          <li>
+            <span class="auth-step-dot" aria-hidden="true">3</span>
+            <span><strong>Verify and collect in person</strong> — answer ownership questions, then pick up your item at the PUP Lost &amp; Found desk.</span>
+          </li>
+        </ol>
+        <div class="auth-privacy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span><strong>Privacy guarantee:</strong> Your uploaded Student ID photo is only used to verify enrollment and is automatically deleted after review.</span>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div id="auth-segmented" class="segmented" role="tablist" aria-label="Account access mode">
+          <button id="auth-tab-login" class="active" role="tab" aria-selected="true" aria-controls="login-form" data-auth-mode="login" type="button">Sign In</button>
+          <button id="auth-tab-register" role="tab" aria-selected="false" aria-controls="register-form" data-auth-mode="register" type="button">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" novalidate>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="login-identifier">Email or Student Number</label>
+              <input id="login-identifier" class="input" name="identifier" type="text" required autocomplete="username" placeholder="2024-00123-MN-0 or student@example.com">
+              <span id="err-login-identifier" class="field-error hidden"></span>
+            </div>
+            <div class="field span-2">
+              <label for="login-password">Password</label>
+              <div class="password-wrap">
+                <input id="login-password" class="input" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+                <button class="password-toggle" type="button" data-toggle-pass="login-password" aria-label="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span id="err-login-password" class="field-error hidden"></span>
+              <div>
+                <button id="open-forgot-btn" class="btn-link" type="button">Forgot password?</button>
+              </div>
+            </div>
+          </div>
+          <div id="login-alert" class="alert hidden" role="status"></div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Sign In</button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden" enctype="multipart/form-data" novalidate>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" class="input" name="full_name" type="text" required maxlength="150" placeholder="Juan Dela Cruz">
+              <span id="err-reg-name" class="field-error hidden"></span>
+            </div>
+            <div class="field">
+              <label for="reg-number">Student Number</label>
+              <input id="reg-number" class="input" name="student_number" type="text" required maxlength="50" placeholder="2024-00123-MN-0">
+              <span id="err-reg-number" class="field-error hidden"></span>
+            </div>
+            <div class="field">
+              <label for="reg-pref">Preferred Alert Channel</label>
+              <select id="reg-pref" class="select" name="default_contact_pref">
+                <option value="email">Email</option>
+                <option value="sms">SMS</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-email">Email Address <span id="reg-email-req">(Required)</span></label>
+              <input id="reg-email" class="input" name="email" type="email" maxlength="150" placeholder="student@example.com">
+              <span id="err-reg-email" class="field-error hidden"></span>
+            </div>
+            <div class="field">
+              <label for="reg-phone">Phone Number <span id="reg-phone-req">(Optional)</span></label>
+              <input id="reg-phone" class="input" name="phone_number" type="tel" maxlength="50" placeholder="09171234567 or +639171234567">
+              <span class="field-hint">Philippine mobile format: 09XXXXXXXXX or +639XXXXXXXXX</span>
+              <span id="err-reg-phone" class="field-error hidden"></span>
+            </div>
+            <div class="field">
+              <label for="reg-pass">Password (min 8 chars)</label>
+              <div class="password-wrap">
+                <input id="reg-pass" class="input" name="password" type="password" required minlength="8" autocomplete="new-password">
+                <button class="password-toggle" type="button" data-toggle-pass="reg-pass" aria-label="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span id="err-reg-pass" class="field-error hidden"></span>
+            </div>
+            <div class="field">
+              <label for="reg-confirm">Confirm Password</label>
+              <div class="password-wrap">
+                <input id="reg-confirm" class="input" name="confirm_password" type="password" required minlength="8" autocomplete="new-password">
+                <button class="password-toggle" type="button" data-toggle-pass="reg-confirm" aria-label="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span id="err-reg-confirm" class="field-error hidden"></span>
+            </div>
+            <div class="field span-2">
+              <label for="reg-id">PUP Student ID Photo (JPEG, PNG, or WebP · max 5 MB)</label>
+              <div class="dropzone">
+                <div class="dropzone-info">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+                  <span id="reg-id-label">Upload a clear photo of your student ID</span>
+                </div>
+                <label class="btn btn-secondary btn-sm" for="reg-id">Choose Image</label>
+                <input id="reg-id" class="sr-only" name="student_id" type="file" accept="image/jpeg,image/png,image/webp" required>
+              </div>
+              <div id="reg-id-preview" class="upload-previews"></div>
+              <span id="err-reg-id" class="field-error hidden"></span>
+              <div class="privacy-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Accounts are reviewed by the PUP Lost &amp; Found office, and your ID image is automatically purged once reviewed.</span>
+              </div>
+            </div>
+          </div>
+          <div id="register-alert" class="alert hidden" role="status"></div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Submit Registration</button>
+          </div>
+        </form>
+
+        <!-- Progressive Password Reset Panel -->
+        <div id="reset-panel" class="hidden">
+          <div style="margin-bottom:14px">
+            <button id="back-to-login-btn" class="btn-link" type="button">← Back to Sign In</button>
+          </div>
+
+          <form id="forgot-form" novalidate>
+            <h2 style="font-size:18px;margin-bottom:4px">Reset Your Password</h2>
+            <p class="field-hint" style="margin-bottom:14px">Enter your email or student number to receive a single-use 6-digit code via your preferred alert channel.</p>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="forgot-identifier">Email or Student Number</label>
+                <input id="forgot-identifier" class="input" name="identifier" type="text" required placeholder="2024-00123-MN-0 or student@example.com">
+                <span id="err-forgot-identifier" class="field-error hidden"></span>
+              </div>
+            </div>
+            <div id="forgot-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions" style="justify-content:space-between">
+              <button id="show-reset-step2-btn" class="btn-link" type="button">I already have a 6-digit code</button>
+              <button class="btn btn-primary" type="submit">Send Reset Code</button>
+            </div>
+          </form>
+
+          <form id="reset-password-form" class="hidden" novalidate style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="reset-token">6-Digit Reset Code</label>
+                <input id="reset-token" class="input tabular" name="token" type="text" required maxlength="12" placeholder="Enter 6-digit code">
+              </div>
+              <div class="field">
+                <label for="reset-pass">New Password (min 8 chars)</label>
+                <div class="password-wrap">
+                  <input id="reset-pass" class="input" name="password" type="password" required minlength="8">
+                  <button class="password-toggle" type="button" data-toggle-pass="reset-pass" aria-label="Show password">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="reset-confirm">Confirm New Password</label>
+                <div class="password-wrap">
+                  <input id="reset-confirm" class="input" name="confirm_password" type="password" required minlength="8">
+                  <button class="password-toggle" type="button" data-toggle-pass="reset-confirm" aria-label="Show password">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="reset-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Update Password</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Student Workspace -->
+    <div id="app-view" class="page-wrap hidden">
+      <!-- Tab: Found Items Catalog -->
+      <section id="tab-catalog" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab-catalog">
+        <div class="section-header">
+          <div>
+            <h1>Found Items on Campus</h1>
+            <p>Browse unclaimed belongings turned in around PUP Sta. Mesa and submit an ownership claim.</p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <label class="sr-only" for="filter-title">Search found items by name</label>
+              <input id="filter-title" class="input" type="search" placeholder="Search item name (e.g. wallet, bottle, calculator — press /)">
+            </div>
+            <button id="toggle-filters-btn" class="btn btn-secondary filter-toggle-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-drawer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>Filters</span>
+              <span id="active-filter-count" class="badge-count hidden">0</span>
+            </button>
+          </div>
+
+          <div id="category-chips" class="chip-row" aria-label="Quick category filters"></div>
+
+          <div id="catalog-filter-drawer" class="filter-drawer">
+            <div class="field">
+              <label for="filter-category">Category</label>
+              <select id="filter-category" class="select">
+                <option value="">All categories</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-location">Campus Location</label>
+              <select id="filter-location" class="select">
+                <option value="">All locations</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-date">Date Found</label>
+              <input id="filter-date" class="input" type="date">
+            </div>
+            <div>
+              <button id="filter-reset-btn" class="btn btn-secondary" type="button">Clear Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <div id="catalog-summary" class="tabular" role="status">Loading found items…</div>
+          <div id="active-filters-chips" class="active-filters"></div>
+        </div>
+
+        <div id="catalog-container" class="items-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Report Lost Item -->
+      <section id="tab-report" class="tab-panel hidden" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h1>Report a Lost Item</h1>
+            <p>We automatically check recently turned-in items and alert you right away if there is a match.</p>
+          </div>
+        </div>
+
+        <div id="report-form-layout" class="form-layout">
+          <form id="lost-report-form" class="panel form-shell" enctype="multipart/form-data" novalidate>
+            <div id="report-contact-banner" class="contact-strip">
+              <span>Match alerts will be sent via your default contact channel.</span>
+              <button id="report-edit-contact-btn" class="btn-link" type="button">Update in Profile</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="report-title">What did you lose?</label>
+                <input id="report-title" class="input" name="title" type="text" required maxlength="255" placeholder="e.g. Black leather bifold wallet or Casio calculator">
+                <span id="err-report-title" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="report-category">Category</label>
+                <select id="report-category" class="select" name="category_id" required>
+                  <option value="">Select category</option>
+                </select>
+                <span id="err-report-category" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="report-location">Last Seen Location</label>
+                <select id="report-location" class="select" name="location_id" required>
+                  <option value="">Select location</option>
+                </select>
+                <span id="err-report-location" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="report-date">Date Lost</label>
+                <input id="report-date" class="input" name="date_lost" type="date">
+                <span class="field-hint">Philippine Standard Time</span>
+                <span id="err-report-date" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="report-time">Approximate Time Lost</label>
+                <input id="report-time" class="input" name="time_lost" type="time">
+                <span id="err-report-time" class="field-error hidden"></span>
+              </div>
+              <div class="field span-2">
+                <label for="report-description">Identifying Details</label>
+                <textarea id="report-description" class="textarea" name="description" placeholder="Include color, brand, contents, stickers, case, or scratches to improve match accuracy"></textarea>
+              </div>
+              <div class="field span-2">
+                <label for="report-images">Reference Photos (Optional · up to 5 JPEG/PNG/WebP images, max 5 MB each)</label>
+                <div class="dropzone">
+                  <div class="dropzone-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                    <span>Attach photos of your item if you have any</span>
+                  </div>
+                  <label class="btn btn-secondary btn-sm" for="report-images">Add Photos</label>
+                  <input id="report-images" class="sr-only" name="images[]" type="file" multiple accept="image/jpeg,image/png,image/webp">
+                </div>
+                <div id="report-images-preview" class="upload-previews"></div>
+                <span id="err-report-images" class="field-error hidden"></span>
+              </div>
+            </div>
+            <div id="report-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions">
+              <button class="btn btn-secondary" type="button" data-jump-tab="catalog">Back to Catalog</button>
+              <button class="btn btn-primary" type="submit">Submit Lost Report</button>
+            </div>
+          </form>
+
+          <aside class="tips-aside" aria-label="Reporting guidance">
+            <h2>Tips for Faster Matching</h2>
+            <ul class="tips-list">
+              <li>Include brand names, colors, and model numbers in the title.</li>
+              <li>Mention distinct marks like stickers, keychains, or scuffed corners in the description.</li>
+              <li>Right after submitting, we immediately check all unclaimed campus items and show possible matches here.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Post-Submit Report Confirmation + Instant Matches -->
+        <div id="report-confirmation-view" class="form-shell hidden">
+          <div class="confirm-banner">
+            <h2>Lost Report Submitted</h2>
+            <p id="confirm-report-summary"></p>
+            <div class="row-actions" style="margin-top:12px">
+              <span id="confirm-report-code" class="code-text"></span>
+              <button id="copy-report-code-btn" class="btn btn-secondary btn-sm" type="button">Copy Code</button>
+            </div>
+          </div>
+
+          <section id="instant-matches-section" aria-labelledby="instant-matches-heading">
+            <h2 id="instant-matches-heading" style="font-size:18px;margin-bottom:10px">Possible Matches Found</h2>
+            <div id="instant-matches-list"></div>
+          </section>
+
+          <div class="form-actions" style="justify-content:flex-start;margin-top:20px">
+            <button class="btn btn-primary" type="button" data-jump-tab="reports">View All My Reports</button>
+            <button id="submit-another-report-btn" class="btn btn-secondary" type="button">Submit Another Report</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: My Lost Reports -->
+      <section id="tab-reports" class="tab-panel hidden" role="tabpanel" aria-labelledby="nav-tab-reports">
+        <div class="section-header">
+          <div>
+            <h1>My Lost Reports</h1>
+            <p>Review your active reports, inspect possible matches, or cancel a report once found.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-jump-tab="report">+ New Lost Report</button>
+        </div>
+        <div id="reports-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: My Claims -->
+      <section id="tab-claims" class="tab-panel hidden" role="tabpanel" aria-labelledby="nav-tab-claims">
+        <div class="section-header">
+          <div>
+            <h1>My Claims</h1>
+            <p>Track verification status, submitted ownership answers, and campus pickup instructions.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" data-jump-tab="catalog">Browse Found Items</button>
+        </div>
+        <div id="claims-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Notifications -->
+      <section id="tab-notifications" class="tab-panel hidden" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h1>Notifications</h1>
+            <p>Updates about account approval, possible item matches, reports, and claims.</p>
+          </div>
+          <button id="mark-all-read-btn" class="btn btn-secondary btn-sm" type="button" disabled>Mark all read</button>
+        </div>
+        <div id="notifications-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Profile -->
+      <section id="tab-profile" class="tab-panel hidden" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h1>Student Profile &amp; Security</h1>
+            <p>Keep your contact details current so Lost &amp; Found match alerts reach you quickly.</p>
+          </div>
+        </div>
+
+        <div class="form-shell">
+          <form id="profile-contact-form" class="panel" novalidate>
+            <h2 style="font-size:17px;margin-bottom:14px">Contact &amp; Alert Preferences</h2>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="prof-name">Full Name</label>
+                <input id="prof-name" class="input" name="full_name" type="text" required maxlength="150">
+                <span id="err-prof-name" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-number">Student Number</label>
+                <input id="prof-number" class="input" name="student_number" type="text" required maxlength="50">
+                <span id="err-prof-number" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-pref">Preferred Alert Channel</label>
+                <select id="prof-pref" class="select" name="default_contact_pref">
+                  <option value="email">Email</option>
+                  <option value="sms">SMS</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="prof-email">Email Address <span id="prof-email-req">(Required)</span></label>
+                <input id="prof-email" class="input" name="email" type="email" maxlength="150">
+                <span id="err-prof-email" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-phone">Phone Number <span id="prof-phone-req">(Optional)</span></label>
+                <input id="prof-phone" class="input" name="phone_number" type="tel" maxlength="50" placeholder="09171234567">
+                <span id="err-prof-phone" class="field-error hidden"></span>
+              </div>
+            </div>
+            <div id="profile-contact-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save Contact Details</button>
+            </div>
+          </form>
+
+          <form id="profile-password-form" class="panel" novalidate>
+            <h2 style="font-size:17px;margin-bottom:4px">Password &amp; Security</h2>
+            <p class="field-hint" style="margin-bottom:14px">Update your account password independently from your contact information.</p>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="prof-current-pass">Current Password</label>
+                <div class="password-wrap">
+                  <input id="prof-current-pass" class="input" name="current_password" type="password" required autocomplete="current-password">
+                  <button class="password-toggle" type="button" data-toggle-pass="prof-current-pass" aria-label="Show password">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span id="err-prof-current-pass" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-new-pass">New Password (min 8 chars)</label>
+                <div class="password-wrap">
+                  <input id="prof-new-pass" class="input" name="password" type="password" required minlength="8" autocomplete="new-password">
+                  <button class="password-toggle" type="button" data-toggle-pass="prof-new-pass" aria-label="Show password">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span id="err-prof-new-pass" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-confirm-pass">Confirm New Password</label>
+                <div class="password-wrap">
+                  <input id="prof-confirm-pass" class="input" name="confirm_password" type="password" required minlength="8" autocomplete="new-password">
+                  <button class="password-toggle" type="button" data-toggle-pass="prof-confirm-pass" aria-label="Show password">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span id="err-prof-confirm-pass" class="field-error hidden"></span>
+              </div>
+            </div>
+            <div id="profile-password-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Change Password</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--ink)">PUP-SPOT · Campus Lost &amp; Found</strong>
+        <div id="footer-office-line"></div>
+      </div>
+      <div class="footer-links">
+        <button id="footer-help-btn" class="btn-link" type="button">How PUP-SPOT Works</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Item Detail -->
+  <dialog id="item-modal" class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="item-modal-title">Found Item</h2>
+        <p id="item-modal-sub"></p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="item-modal-body" class="modal-body"></div>
+    <div id="item-modal-foot" class="modal-foot"></div>
+  </dialog>
+
+  <!-- Modal: Submit Claim -->
+  <dialog id="claim-modal" class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="claim-modal-title">Claim Found Item</h2>
+        <p>Answer whichever questions apply to your item or attach a proof photo. You do not need to fill every box.</p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="claim-item-context"></div>
+      <form id="claim-form" enctype="multipart/form-data">
+        <input id="claim-item-id" type="hidden" name="item_id">
+        <div id="claim-questions-container" class="form-grid"></div>
+        <div class="form-grid" style="margin-top:14px">
+          <div class="field span-2">
+            <label for="claim-evidence-images" id="claim-q6-label">6. Photo Proof of Ownership (Optional · up to 5 images, max 5 MB each)</label>
+            <div class="dropzone">
+              <div class="dropzone-info">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span>Old photo of the item, receipt, box, or serial number</span>
+              </div>
+              <label class="btn btn-secondary btn-sm" for="claim-evidence-images">Upload Proof</label>
+              <input id="claim-evidence-images" class="sr-only" type="file" name="evidence_images[]" multiple accept="image/jpeg,image/png,image/webp">
+            </div>
+            <div id="claim-evidence-preview" class="upload-previews"></div>
+          </div>
+          <div class="field span-2">
+            <details>
+              <summary class="btn-link" style="display:inline-block">Add other supporting photos (optional)</summary>
+              <div style="margin-top:8px">
+                <div class="dropzone">
+                  <div class="dropzone-info">
+                    <span>Any extra photo not covered above (up to 5 images)</span>
+                  </div>
+                  <label class="btn btn-secondary btn-sm" for="claim-general-images">Choose Photos</label>
+                  <input id="claim-general-images" class="sr-only" type="file" name="images[]" multiple accept="image/jpeg,image/png,image/webp">
+                </div>
+                <div id="claim-general-preview" class="upload-previews"></div>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div id="claim-alert" class="alert hidden" role="status"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" type="submit" form="claim-form" id="claim-submit-btn">Submit Claim</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Matches / Claim Detail -->
+  <dialog id="detail-modal" class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="detail-modal-title">Details</h2>
+        <p id="detail-modal-sub"></p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="detail-modal-body" class="modal-body"></div>
+    <div id="detail-modal-foot" class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Confirmation -->
+  <dialog id="confirm-modal" class="modal modal-sm">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirm-modal-title">Confirm Action</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-modal-message"></p>
+    </div>
+    <div class="modal-foot">
+      <button id="confirm-cancel-btn" class="btn btn-secondary" type="button" data-close-modal>Keep Active</button>
+      <button id="confirm-ok-btn" class="btn btn-danger" type="button">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: How PUP-SPOT Works -->
+  <dialog id="help-modal" class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>How PUP-SPOT Works</h2>
+        <p>Campus Lost &amp; Found verification and pickup guide</p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="help-modal-body" class="modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" type="button" data-close-modal>Got it</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+    <button id="toast-undo-btn" class="toast-undo hidden" type="button">Undo</button>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
+  <title>PUP-SPOT · Staff &amp; Marshal Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/temp-portal.css">
+  <script defer src="js/temp-admin.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark navy" aria-hidden="true">A</div>
+        <div class="brand-text">
+          <div class="brand-title">PUP-SPOT Staff Console</div>
+          <div class="brand-sub">Lost &amp; Found Operations · PUP Sta. Mesa</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a class="btn btn-secondary btn-sm" href="temp-student.html">Student Portal</a>
+        <div id="admin-user-bar" class="topbar-right hidden">
+          <span class="account-btn" style="cursor:default">
+            <span id="header-admin-name" class="account-name-text">Staff</span>
+            <span id="header-admin-role" class="user-role"></span>
+          </span>
+          <button id="admin-logout-btn" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav id="admin-nav" class="nav-bar hidden" aria-label="Staff navigation">
+    <div class="nav-inner">
+      <div class="nav-tabs" role="tablist" aria-label="Console sections">
+        <button id="admin-tab-dashboard" class="nav-tab active" role="tab" aria-selected="true" aria-controls="tab-dashboard" data-tab="dashboard" data-roles="admin,super_admin" type="button">Dashboard</button>
+        <button id="admin-tab-items" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-items" data-tab="items" data-roles="admin,super_admin" type="button">Found Items</button>
+        <button id="admin-tab-claims" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-claims" data-tab="claims" data-roles="admin,super_admin" type="button">
+          Claims Review <span id="pending-claims-badge" class="badge-count hidden">0</span>
+        </button>
+        <button id="admin-tab-reports" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-reports" data-tab="reports" data-roles="admin,super_admin" type="button">Lost Reports</button>
+        <button id="admin-tab-users" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-users" data-tab="users" data-roles="ac_reviewer,admin,super_admin" type="button">
+          Registrations <span id="pending-reg-badge" class="badge-count hidden">0</span>
+        </button>
+        <button id="admin-tab-admins" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-admins" data-tab="admins" data-roles="super_admin" type="button">Staff Accounts</button>
+        <button id="admin-tab-settings" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-settings" data-tab="settings" data-roles="super_admin" type="button">Settings</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" tabindex="-1" style="flex:1;display:flex;flex-direction:column">
+    <!-- Admin Sign In -->
+    <section id="admin-auth-view" class="auth-shell">
+      <div class="auth-intro">
+        <h1>Lost &amp; Found Staff Operations</h1>
+        <p>Log surrendered campus property, verify student ownership evidence side by side, and review student ID registrations before access is granted.</p>
+        <ol class="auth-steps">
+          <li>
+            <span class="auth-step-dot" aria-hidden="true">1</span>
+            <span><strong>Account Reviewers</strong> — verify Student ID photos on pending registrations.</span>
+          </li>
+          <li>
+            <span class="auth-step-dot" aria-hidden="true">2</span>
+            <span><strong>Administrators</strong> — manage found items, claims review, and active lost reports.</span>
+          </li>
+          <li>
+            <span class="auth-step-dot" aria-hidden="true">3</span>
+            <span><strong>Super Admins</strong> — oversee staff access and system integration status.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="auth-card">
+        <h2 style="font-size:20px;margin-bottom:6px">Staff Sign In</h2>
+        <p class="field-hint" style="margin-bottom:18px">Enter your staff account name and password.</p>
+        <form id="admin-login-form" novalidate>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="admin-name">Staff Name</label>
+              <input id="admin-name" class="input" name="name" type="text" required autocomplete="username" placeholder="Super Administrator">
+            </div>
+            <div class="field span-2">
+              <label for="admin-password">Password</label>
+              <div class="password-wrap">
+                <input id="admin-password" class="input" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+                <button class="password-toggle" type="button" data-toggle-pass="admin-password" aria-label="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="admin-login-alert" class="alert hidden" role="status"></div>
+          <div class="form-actions">
+            <button class="btn btn-navy" type="submit">Sign In</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Admin Workspace -->
+    <div id="admin-app-view" class="page-wrap hidden">
+      <!-- Tab: Dashboard -->
+      <section id="tab-dashboard" class="tab-panel" role="tabpanel" aria-labelledby="admin-tab-dashboard">
+        <div class="section-header">
+          <div>
+            <h1>Operations Overview</h1>
+            <p>Select any counter or pending item below to open its review queue.</p>
+          </div>
+          <button id="open-add-item-quick-btn" class="btn btn-primary btn-sm" type="button">+ Log Found Item</button>
+        </div>
+        <div id="dashboard-kpis" class="kpi-grid"></div>
+        <div id="dashboard-queues" class="dashboard-queues"></div>
+      </section>
+
+      <!-- Tab: Found Items -->
+      <section id="tab-items" class="tab-panel hidden" role="tabpanel" aria-labelledby="admin-tab-items">
+        <div class="section-header">
+          <div>
+            <h1>Found Items Inventory</h1>
+            <p>Log new items turned in to the desk, edit details or photos, and track claim status.</p>
+          </div>
+          <button id="open-add-item-btn" class="btn btn-primary btn-sm" type="button">+ Add Found Item</button>
+        </div>
+
+        <div class="table-filters">
+          <div class="field">
+            <label for="admin-item-search">Search Title or Description</label>
+            <input id="admin-item-search" class="input" type="search" placeholder="Filter found items…">
+          </div>
+          <div class="field">
+            <label for="admin-item-filter-cat">Category</label>
+            <select id="admin-item-filter-cat" class="select">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="admin-item-filter-status">Status</label>
+            <select id="admin-item-filter-status" class="select">
+              <option value="">All statuses</option>
+              <option value="unclaimed">Unclaimed</option>
+              <option value="claimed">Claimed</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+          <div>
+            <button id="admin-item-filter-reset" class="btn btn-secondary" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div id="admin-items-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Claims -->
+      <section id="tab-claims" class="tab-panel hidden" role="tabpanel" aria-labelledby="admin-tab-claims">
+        <div class="section-header">
+          <div>
+            <h1>Ownership Claims Review</h1>
+            <p>Compare claimant answers and proof photos side by side against the found item on file.</p>
+          </div>
+        </div>
+
+        <div class="table-filters">
+          <div class="field">
+            <label for="admin-claim-search">Search Claimant, Code, or Item</label>
+            <input id="admin-claim-search" class="input" type="search" placeholder="e.g. Maria, DEMO-CLM-001, wallet…">
+          </div>
+          <div class="field">
+            <label for="admin-claim-filter-status">Status</label>
+            <select id="admin-claim-filter-status" class="select">
+              <option value="">All statuses</option>
+              <option value="pending">Pending Review</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div></div>
+          <div>
+            <button id="admin-claim-filter-reset" class="btn btn-secondary" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div id="admin-claims-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Lost Reports -->
+      <section id="tab-reports" class="tab-panel hidden" role="tabpanel" aria-labelledby="admin-tab-reports">
+        <div class="section-header">
+          <div>
+            <h1>Student Lost Reports</h1>
+            <p>Review active student reports, inspect possible matches, or mark reports resolved or cancelled.</p>
+          </div>
+        </div>
+
+        <div class="table-filters">
+          <div class="field">
+            <label for="admin-report-search">Search Student, Code, or Item</label>
+            <input id="admin-report-search" class="input" type="search" placeholder="e.g. DEMO-LR-001, wallet…">
+          </div>
+          <div class="field">
+            <label for="admin-report-filter-status">Status</label>
+            <select id="admin-report-filter-status" class="select">
+              <option value="">All statuses</option>
+              <option value="active">Active</option>
+              <option value="resolved">Resolved</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div></div>
+          <div>
+            <button id="admin-report-filter-reset" class="btn btn-secondary" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div id="admin-reports-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Registrations & Students -->
+      <section id="tab-users" class="tab-panel hidden" role="tabpanel" aria-labelledby="admin-tab-users">
+        <div class="section-header">
+          <div>
+            <h1>Student Registrations &amp; Accounts</h1>
+            <p>Verify uploaded Student ID photos on pending registrations before approving student access.</p>
+          </div>
+        </div>
+        <h2 style="font-size:17px;margin-bottom:10px">Pending Registration Queue</h2>
+        <div id="pending-regs-container" style="margin-bottom:26px" aria-live="polite"></div>
+        <h2 style="font-size:17px;margin-bottom:10px">All Student Accounts</h2>
+        <div id="all-users-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Staff Accounts (super_admin) -->
+      <section id="tab-admins" class="tab-panel hidden" role="tabpanel" aria-labelledby="admin-tab-admins">
+        <div class="section-header">
+          <div>
+            <h1>Staff Accounts</h1>
+            <p>Manage Administrator, Account Reviewer, and Super Admin accounts.</p>
+          </div>
+        </div>
+        <form id="add-admin-form" class="panel form-shell" style="margin-bottom:20px" novalidate>
+          <h2 style="font-size:16px;margin-bottom:12px">Add Staff Account</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="new-admin-name">Name</label>
+              <input id="new-admin-name" class="input" name="name" type="text" required placeholder="Desk Reviewer">
+            </div>
+            <div class="field">
+              <label for="new-admin-role">Role</label>
+              <select id="new-admin-role" class="select" name="role">
+                <option value="admin">Administrator</option>
+                <option value="ac_reviewer">Account Reviewer</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label for="new-admin-password">Password (min 8 chars)</label>
+              <div class="password-wrap">
+                <input id="new-admin-password" class="input" name="password" type="password" required minlength="8">
+                <button class="password-toggle" type="button" data-toggle-pass="new-admin-password" aria-label="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="add-admin-alert" class="alert hidden" role="status"></div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Create Account</button>
+          </div>
+        </form>
+        <div id="admins-list-container" class="form-shell"></div>
+      </section>
+
+      <!-- Tab: Settings (super_admin, read-only status per design-brief) -->
+      <section id="tab-settings" class="tab-panel hidden" role="tabpanel" aria-labelledby="admin-tab-settings">
+        <div class="section-header">
+          <div>
+            <h1>System Settings</h1>
+            <p>Read-only notification integration health. Manage provider secrets exclusively on the server host.</p>
+          </div>
+        </div>
+        <div id="settings-status-summary" class="kpi-grid form-shell" style="margin-bottom:18px"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--ink)">PUP-SPOT Staff Console</strong>
+        <div>Polytechnic University of the Philippines · Sta. Mesa Lost &amp; Found Operations</div>
+      </div>
+      <div class="footer-links">
+        <a href="temp-student.html">Open Student Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Add / Edit Found Item -->
+  <dialog id="item-editor-modal" class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="item-editor-title">Log New Found Item</h2>
+        <p id="item-editor-sub">Saving automatically checks active student lost reports for matches.</p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="item-editor-form" enctype="multipart/form-data" novalidate>
+        <input id="edit-item-id" type="hidden" value="">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="item-title">Item Title</label>
+            <input id="item-title" class="input" name="title" type="text" required maxlength="255" placeholder="e.g. Black leather wallet">
+          </div>
+          <div class="field">
+            <label for="item-category">Category</label>
+            <select id="item-category" class="select" name="category_id" required></select>
+          </div>
+          <div class="field">
+            <label for="item-location">Location Found</label>
+            <select id="item-location" class="select" name="location_id" required></select>
+          </div>
+          <div class="field">
+            <label for="item-date">Date Found</label>
+            <input id="item-date" class="input" name="date_found" type="date">
+            <span class="field-hint">Philippine Standard Time</span>
+          </div>
+          <div class="field">
+            <label for="item-time">Time Found</label>
+            <input id="item-time" class="input" name="time_found" type="time">
+          </div>
+          <div id="item-status-field" class="field hidden">
+            <label for="item-status-select">Status</label>
+            <select id="item-status-select" class="select" name="status">
+              <option value="unclaimed">Unclaimed</option>
+              <option value="claimed">Claimed</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label for="item-submitted-by">Surrendered By (Optional)</label>
+            <input id="item-submitted-by" class="input" name="submitted_by" type="text" placeholder="Finder's name or campus guard post">
+          </div>
+          <div class="field span-2">
+            <label for="item-description">Description</label>
+            <textarea id="item-description" class="textarea" name="description" placeholder="Color, brand, contents, and identifying features"></textarea>
+          </div>
+          <div id="edit-existing-photos-wrap" class="field span-2 hidden">
+            <label>Current Item Photos</label>
+            <div id="edit-existing-images" class="upload-previews"></div>
+          </div>
+          <div class="field span-2">
+            <label for="item-images" id="item-images-label">Photos (Optional · up to 5 images, max 5 MB each)</label>
+            <div class="dropzone">
+              <div class="dropzone-info">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span>Select JPEG, PNG, or WebP images</span>
+              </div>
+              <label class="btn btn-secondary btn-sm" for="item-images">Choose Photos</label>
+              <input id="item-images" class="sr-only" name="images[]" type="file" multiple accept="image/jpeg,image/png,image/webp">
+            </div>
+            <div id="item-images-preview" class="upload-previews"></div>
+          </div>
+        </div>
+        <div id="item-editor-alert" class="alert hidden" role="status"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+      <button id="item-editor-submit" class="btn btn-primary" type="submit" form="item-editor-form">Save Found Item</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Inspection (Side-by-Side Claim Review / Student ID / Report Matches) -->
+  <dialog id="admin-detail-modal" class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="admin-detail-title">Details</h2>
+        <p id="admin-detail-sub"></p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="admin-detail-body" class="modal-body"></div>
+    <div id="admin-detail-foot" class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Confirmation -->
+  <dialog id="confirm-modal" class="modal modal-sm">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirm-modal-title">Confirm Action</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-modal-message"></p>
+    </div>
+    <div class="modal-foot">
+      <button id="confirm-cancel-btn" class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+      <button id="confirm-ok-btn" class="btn btn-danger" type="button">Confirm</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+  </div>
+</body>
+
+</html>

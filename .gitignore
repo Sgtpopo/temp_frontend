@@ -1,0 +1,13 @@
+.env
+semantic_service/.venv/
+semantic_service/__pycache__/
+*.pyc
+sql/lostandfounddb_role_creation_script.sql
+public/send-sms.php
+public/test.php
+/storage/items/*
+!/storage/items/.gitkeep
+/storage/lost-reports/*
+!/storage/lost-reports/.gitkeep
+/storage/claims/*
+!/storage/claims/.gitkeep
